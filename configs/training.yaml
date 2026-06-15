@@ -1,0 +1,35 @@
+# Training Configuration
+world_model:
+  config_path: "configs/world_model.yaml"
+  pretrained: null
+  freeze: false
+
+action_model:
+  config_path: "configs/action_model.yaml"
+  pretrained: null
+
+data:
+  source: "soccer_net"  # Options: soccer_net, statsbomb
+  data_dir: "data/processed"
+  cache_dir: "data/cache"
+  num_workers: 4
+  prefetch_factor: 2
+
+training:
+  device: "cuda"
+  mixed_precision: true
+  log_every_n_steps: 100
+  validate_every_n_steps: 1000
+  save_top_k: 3
+
+checkpointing:
+  output_dir: "checkpoints"
+  save_last: true
+  save_best: true
+  monitor: "val_loss"
+  mode: "min"
+
+logging:
+  project: "foodball_wam"
+  entity: null
+  tags: ["soccer", "world_model", "counterfactual"]

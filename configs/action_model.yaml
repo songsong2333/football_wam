@@ -1,0 +1,36 @@
+# Action Model Configuration
+model:
+  name: "PolicyEvaluator"
+  hidden_dim: 512
+  num_layers: 4
+  num_heads: 8
+  dropout: 0.1
+
+graph_transformer:
+  node_dim: 6  # player state: x, y, vx, vy, stamina, role
+  edge_dim: 3  # distance, angle, velocity_correlation
+  num_layers: 3
+  num_heads: 4
+
+training:
+  batch_size: 32
+  learning_rate: 5.0e-5
+  weight_decay: 1.0e-5
+  num_epochs: 50
+  contrastive_margin: 0.5
+  gamma: 0.99  # discount factor for TD learning
+  gradient_clip: 1.0
+
+value_learning:
+  use_counterfactual: true
+  num_alternative_actions: 5
+  temporal_horizon: 10
+  importance_sampling: true
+
+risk:
+  enabled: true
+  uncertainty_weight: 0.3
+
+action_space:
+  types: ["PASS", "SHOOT", "DRIBBLE", "TACKLE", "CROSS"]
+  discretization_bins: 100  # For continuous actions

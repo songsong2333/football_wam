@@ -1,0 +1,33 @@
+# World Model Configuration
+model:
+  name: "DiffusionWorldModel"
+  hidden_dim: 512
+  num_heads: 8
+  num_layers: 6
+  dropout: 0.1
+
+diffusion:
+  num_steps: 1000
+  beta_schedule: "cosine"  # Options: cosine, linear, quadratic
+  beta_start: 0.0001
+  beta_end: 0.02
+
+training:
+  batch_size: 64
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-5
+  num_epochs: 100
+  warmup_steps: 1000
+  gradient_clip: 1.0
+  save_every_n_steps: 5000
+
+data:
+  state_dim: 44  # 22 players * 2 (x, y) + 2 for ball
+  action_dim: 4  # (target_x, target_y, power, angle)
+  sequence_length: 10
+  train_split: 0.8
+  val_split: 0.1
+
+field:
+  width: 105.0  # meters
+  height: 68.0  # meters

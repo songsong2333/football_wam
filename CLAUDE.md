@@ -2,318 +2,59 @@
 
 ## Project Overview
 
-A comprehensive AI system for post-match soccer analysis using World-Action Models (WAM). The system employs diffusion models for world simulation and counterfactual reasoning to evaluate player decisions and identify optimal alternatives.
+基于 World-Action Model (WAM) 的足球赛后智能复盘系统。通过扩散模型预测状态转移，使用反事实推理评估球员决策，为教练提供数据驱动的战术建议。
 
 ## Architecture
 
 ```
-┌─────────────────────────────────────────────────────────────────────────────┐
-│                              SoccerWAM System                                │
-├─────────────────────────────────────────────────────────────────────────────┤
-│                                                                             │
-│  ┌──────────────┐    ┌──────────────┐    ┌──────────────┐                  │
-│  │  Data Layer  │───►│  World Model │───►│Action Model  │                  │
-│  └──────────────┘    └──────────────┘    └──────────────┘                  │
-│         │                   │                   │                          │
-│         │                   ▼                   ▼                          │
-│         │          ┌──────────────┐    ┌──────────────┐                  │
-│         │          │ Counterfactual│    │   Policy     │                  │
-│         │          │    Engine     │───►│  Evaluator   │                  │
-│         │          └──────────────┘    └──────────────┘                  │
-│         │                   │                   │                          │
-│         └───────────────────┴───────────────────┘                          │
-│                             │                                               │
-│                             ▼                                               │
-│                    ┌──────────────┐                                        │
-│                    │   Analysis &  │                                        │
-│                    │Visualization  │                                        │
-│                    └──────────────┘                                        │
-│                                                                             │
-└─────────────────────────────────────────────────────────────────────────────┘
+Data Layer → World Model (Cosmos3-Nano-Policy-DROID + LoRA) → Action Model → Counterfactual Engine → Analysis & Visualization
 ```
 
-## Project Structure
-
-```
-foodball_wam/
-├── src/
-│   ├── data/                    # Data loading and preprocessing
-│   │   ├── schemas.py          # Core data structures
-│   │   ├── soccer_net_downloader.py
-│   │   ├── statsbomb_loader.py
-│   │   ├── preprocessor.py
-│   │   └── __init__.py
-│   ├── world_model/             # Diffusion-based world model
-│   │   ├── diffusion_world.py  # Diffusion model implementation
-│   │   ├── action_space.py     # Action space definitions
-│   │   ├── backbone.py         # DiT and Graph Transformer
-│   │   ├── training.py         # Training utilities
-│   │   └── __init__.py
-│   ├── action_model/            # Policy evaluation
-│   │   ├── policy_evaluator.py # Value and risk evaluator
-│   │   ├── value_learning.py   # Counterfactual TD learning
-│   │   ├── risk_estimation.py  # Risk analysis
-│   │   └── __init__.py
-│   ├── counterfactual/          # Counterfactual reasoning
-│   │   ├── engine.py           # Core counterfactual engine
-│   │   ├── key_moment.py       # Key moment detection
-│   │   ├── search.py           # MCTS and Beam Search
-│   │   └── __init__.py
-│   ├── analysis/                # Report generation
-│   │   ├── report.py           # Match report generator
-│   │   ├── metrics.py          # xG, xT, regret metrics
-│   │   ├── explanation.py      # Explanation generation
-│   │   └── __init__.py
-│   ├── visualization/           # Visualization tools
-│   │   ├── minimap.py          # Field visualization
-│   │   ├── action_comparison.py
-│   │   ├── decision_heatmap.py
-│   │   ├── interactive_sandbox.py  # Streamlit dashboard
-│   │   └── __init__.py
-│   └── __init__.py
-├── configs/                      # YAML configuration files
-├── scripts/                      # Training and analysis scripts
-├── tests/                        # Unit tests
-├── data/                         # Data directories
-├── checkpoints/                  # Model checkpoints
-└── reports/                      # Generated reports
-```
-
-## Key Components
-
-### Data Layer
-
-**Core Data Structures:**
-- `GameState` - Complete match state with ball and player information
-- `PlayerState` - Individual player state with position, velocity, stamina, role
-- `BallState` - Ball position and velocity
-- `Action` - Soccer action (PASS, SHOOT, DRIBBLE, TACKLE, CROSS, etc.)
-
-**Data Loaders:**
-- `SoccerNetDownloader` - Load tracking data from SoccerNet
-- `StatsBombLoader` - Load event data from StatsBomb
-- `DataPreprocessor` - Preprocess data for model training
-
-### World Model
-
-**DiffusionWorldModel:**
-- Conditional diffusion model for state transition prediction
-- Uses DiT (Diffusion Transformer) backbone
-- Supports ensemble models for uncertainty estimation
-
-**ActionSpace:**
-- Continuous action space for soccer
-- Generates plausible actions based on game context
-
-**Training:**
-- `WorldModelTrainer` - Training loop with mixed precision
-- Data augmentation for robustness
-
-### Action Model
-
-**PolicyEvaluator:**
-- Graph Transformer encoder for player interactions
-- Dual-head architecture (value + risk)
-- Ensemble support for uncertainty quantification
-
-**Value Learning:**
-- Counterfactual TD learning
-- Replay buffer for experience storage
-- Contrastive loss for action comparison
-
-**Risk Estimation:**
-- Monte Carlo sampling for uncertainty
-- Turnover, counter-attack, interception risk analysis
-
-### Counterfactual Engine
-
-**CounterfactualEngine:**
-- Evaluates multiple action alternatives
-- Finds optimal action using world model simulation
-- Generates explanations for decisions
-
-**KeyMomentDetector:**
-- Identifies critical decision points
-- Categorizes moments (shot opportunities, turnovers, etc.)
-- Computes regret scores
-
-**Search Algorithms:**
-- `MCTS` - Monte Carlo Tree Search for planning
-- `BeamSearch` - Alternative search method
-
-### Analysis
-
-**MatchReport:**
-- Comprehensive match summary
-- Player evaluations with grades (A-F)
-- Tactical insights
-- xG (expected goals) analysis
-
-**Metrics:**
-- `calculate_xg()` - Expected goals calculation
-- `calculate_xt()` - Expected threat calculation
-- `calculate_regret()` - Decision regret
-- Advanced metrics (pass success probability, line breaking, etc.)
-
-### Visualization
-
-**Visualizations:**
-- `draw_minimap()` - Soccer field with players and ball
-- `draw_action_comparison()` - Side-by-side action comparison
-- `draw_regret_timeline()` - Decision regret over time
-- `draw_decision_heatmap()` - Decision quality heatmap
-- `interactive_sandbox.py` - Streamlit interactive dashboard
+详细架构见 [docs/architecture.md](docs/architecture.md)。
 
 ## Quick Start
 
-### Installation
-
 ```bash
-pip install -r requirements.txt
-```
+# 环境搭建
+uv venv .venv && source .venv/bin/activate
+uv pip install -r requirements.txt
 
-### Data Preparation
+# 生成合成数据（测试用）
+PYTHONPATH=. python scripts/download_data.py --dataset synthetic --num-matches 50
 
-```bash
-# Download synthetic data (for testing)
-python scripts/download_data.py --dataset synthetic --num-matches 10
+# 下载 Cosmos3 模型（需要 GPU 机器）
+python scripts/download_cosmos3.py
 
-# Or download real data from SoccerNet
-python scripts/download_data.py --dataset soccer_net --split train --num-matches 50
-```
+# 微调训练（2×A100 80GB）
+python scripts/train_cosmos3_soccer.py \
+    --model-path data/raw/models/Cosmos3-Nano-Policy-DROID \
+    --data-path data/processed/training_data.npy
 
-### Training
+# 分析比赛
+PYTHONPATH=. python scripts/analyze_match.py --match-id test_match ...
 
-```bash
-# Train world model
-python scripts/train_world_model.py --config configs/world_model.yaml
-
-# Train action model
-python scripts/train_action_model.py \
-    --config configs/action_model.yaml \
-    --world-model checkpoints/world_model/best.pt
-```
-
-### Analysis
-
-```bash
-# Analyze a match
-python scripts/analyze_match.py \
-    --match-id test_match \
-    --world-model checkpoints/world_model/best.pt \
-    --action-model checkpoints/action_model/best.pt
-
-# Generate visualizations
-python scripts/visualize_key_moments.py \
-    --match-report reports/match_test_match_report.json
-```
-
-### Interactive Sandbox
-
-```bash
+# 交互式沙盒
 streamlit run src/visualization/interactive_sandbox.py
 ```
 
-## Configuration
+## Key Decisions
 
-**World Model Config (`configs/world_model.yaml`):**
-- Model architecture (hidden_dim, num_heads, num_layers)
-- Diffusion parameters (num_steps, beta_schedule)
-- Training parameters (batch_size, learning_rate)
+| 决策 | 选择 | 原因 |
+|------|------|------|
+| 基座模型 | nvidia/Cosmos3-Nano-Policy-DROID (16B) | 原生支持 action_dim=64，MoE 双塔，物理AI预训练 |
+| 微调方式 | LoRA (rank=16, alpha=32) | 只训练 ~30M 新参数，2×A100 即可 |
+| 状态表示 | 424-dim 向量 (球6 + 22球员×19) | 紧凑且保留完整信息 |
+| 动作表示 | 5-dim 向量 (type, x, y, power, angle) | 连续动作空间适合扩散模型 |
 
-**Action Model Config (`configs/action_model.yaml`):**
-- Graph Transformer settings
-- Value learning parameters
-- Counterfactual training settings
+## Known Issues
 
-**Training Config (`configs/training.yaml`):**
-- Data paths
-- Device configuration
-- Logging settings
+- `configs/world_model.yaml` 中 `state_dim: 44` 已过时，实际数据为 424
+- 合成数据的球员位置分布不够真实（随机漫步）
+- Cosmos3 adapter 的 `forward()` 中 `action_proj_in/out` 接口需在 GPU 上验证
 
-## Key Concepts
+## Documentation
 
-### Regret
-
-Regret measures the difference between the optimal action and the actual action taken:
-
-```
-regret = optimal_value - actual_value
-```
-
-High regret indicates a suboptimal decision that could have been improved.
-
-### Counterfactual Reasoning
-
-The system evaluates "what if" scenarios by:
-1. Simulating the outcome of alternative actions using the world model
-2. Comparing the predicted outcomes with the actual outcome
-3. Identifying better alternatives and computing regret
-
-### Key Moments
-
-Key moments are decision points where:
-- The regret score exceeds a threshold (default 0.2)
-- The action significantly impacted the match
-- The decision occurred in critical situations (penalty area, transition, etc.)
-
-### Action Evaluation
-
-Each action is evaluated on:
-- **Value** - Expected positive outcome
-- **Risk** - Probability of negative outcome
-- **Future Value** - Long-term potential
-- **Uncertainty** - Model confidence
-
-## Research Contributions
-
-1. **Counterfactual Soccer Analysis with Diffusion World Models**
-   - First application of diffusion models to soccer world modeling
-   - Counterfactual decision analysis framework
-
-2. **Key Moment Detection**
-   - Automated identification of critical decision points
-   - Regret-based importance scoring
-
-3. **Explainable AI for Soccer**
-   - Human-readable explanations for decisions
-   - Tactical insights generation
-
-## Dependencies
-
-- PyTorch 2.0+
-- diffusers 0.24+
-- transformers 4.30+
-- kloppy 0.10+ (optional, for data loading)
-- statsbombpy 1.0+ (optional, for data loading)
-- matplotlib, seaborn, plotly (visualization)
-- streamlit (interactive sandbox)
-- numpy, pandas
-
-## Notes
-
-- The system currently includes synthetic data generation for testing
-- Real data loading requires access to SoccerNet or StatsBomb
-- Training requires GPU for reasonable performance
-- World model uses 44-dimensional state vectors
-- Action space uses 6-dimensional vectors (type, target_x, target_y, power, angle, height)
-
-## Development
-
-**Running tests:**
-```bash
-pytest tests/
-```
-
-**Code style:**
-- Black for formatting
-- Ruff for linting
-- 100 character line length
-
-## Future Improvements
-
-- Integrate real SoccerNet tracking data
-- Add more sophisticated action representations
-- Improve explanation generation with domain knowledge
-- Add support for tactical formation analysis
-- Extend to multi-modal analysis (video + tracking)
+- [架构设计](docs/architecture.md) — 系统架构与数据流
+- [模型输入输出](docs/model_io.md) — State/Action 维度与编码方式
+- [Cosmos3 适配方案](docs/cosmos3_adaptation.md) — 基座模型分析与适配器设计
+- [开发进度与 TODO](docs/todo.md) — 当前进度与下一步计划

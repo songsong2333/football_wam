@@ -13,7 +13,6 @@ from .key_moment import (
     KeyMoment,
     KeyMomentDetector,
     MatchAnalysis,
-    identify_key_moments,
     analyze_match,
     find_game_changing_moments
 )
@@ -34,7 +33,6 @@ __all__ = [
     'KeyMoment',
     'KeyMomentDetector',
     'MatchAnalysis',
-    'identify_key_moments',
     'analyze_match',
     'find_game_changing_moments',
 

@@ -4,7 +4,7 @@ Action comparison visualization.
 This module provides visual comparisons between actual and optimal actions.
 """
 
-from typing import List, Dict, Optional
+from typing import List, Dict, Optional, Tuple
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.patches as patches

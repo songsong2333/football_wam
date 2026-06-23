@@ -1,6 +1,12 @@
 """
 State Encoder / Decoder / Action Adapter for Cosmos3 soccer adaptation.
 
+⚠️ DEPRECATED (diffusers 路径): 本文件基于"从 diffusers import Cosmos3OmniTransformer"
+   的前提, 但 Cosmos3 不在公共 diffusers (0.38.0 最新 + git main 均无), 该 import 从未
+   跑通。方案 2 已转向 cosmos-framework fd CLI (见 docs/gpu_runbook.md)。
+   `ActionAdapter` (5↔64) 仍被 `video_world_model.py` 复用思路参考, 但整体 424-token
+   adapter 不再用于训练。保留作历史记录, 勿在此基础上继续开发。
+
 Architecture:
     Soccer State (424) ──► StateEncoder ──► 7 state tokens (hidden_size=4096)
     Soccer Action (5)  ──► ActionAdapter ──► 1 action token (hidden_size=4096)

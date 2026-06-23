@@ -30,12 +30,21 @@ def main():
     parser.add_argument(
         "--include-vae",
         action="store_true",
-        help="Download VAE weights (not needed for soccer task)",
+        default=True,
+        help="Download VAE weights. REQUIRED for 方案2 video fd path "
+             "(frame<->latent). Default on. Pass --no-vae to skip.",
+    )
+    parser.add_argument(
+        "--no-vae",
+        action="store_true",
+        help="Skip VAE download (only for the legacy 424-dim token path).",
     )
     parser.add_argument(
         "--include-vision-encoder",
         action="store_true",
-        help="Download vision encoder (not needed for soccer task)",
+        help="Download vision encoder. fd path likely needs only the VAE; "
+             "vision encoder (for understanding/reasoner) kept opt-in until "
+             "confirmed on GPU.",
     )
     args = parser.parse_args()
 
@@ -61,7 +70,7 @@ def main():
         "checkpoint.json",
     ]
 
-    if args.include_vae:
+    if args.include_vae and not args.no_vae:
         allow_patterns.extend([
             "vae/config.json",
             "vae/diffusion_pytorch_model.safetensors",

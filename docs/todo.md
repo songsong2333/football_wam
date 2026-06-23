@@ -49,18 +49,51 @@
 - [x] `risk_estimation.py` 重复参数 + 语法错误
 - [x] h5py 依赖缺失
 
+### Phase 8: 方案2 视频世界模型 (Top-down fd) — CPU 部分完成 ✅
+
+> 架构决策: 放弃 424 维手工 token 喂 Cosmos3 (绕开视频预训练先验), 改为渲染
+> top-down 帧 → Cosmos3 原生 forward-dynamics 路径 (起始帧 + action → 预测下一帧)。
+> 计划详见 `/Users/jojo/.claude/plans/cheeky-sleeping-pony.md`。
+>
+> ⚠️ 接口落实后修正: **Cosmos3 不在 diffusers** (diffusers 0.38 只有 Cosmos 1/2)。
+> `state_encoder.py` 的 `from diffusers import Cosmos3OmniTransformer` 从未跑通;
+> `video_world_model.py` 的 diffusers 脚手架是错误抽象, 已废弃。fd 走 cosmos-framework
+> CLI (`cosmos_framework.scripts.inference`), 输入 JSONL spec {vision_path, action_path,
+> model_mode: forward_dynamics}。action = 控球球员位姿增量轨迹, 填 DROID [16,10] 格式。
+
+- [x] `src/data/topdown_renderer.py` — GameState→512² RGB (PIL/numpy, 确定性, 缓存基础球场)
+  - 自然化双色草坪条纹 + 白标线 + 队伍色 + role 环 + 速度箭头 + possession 环
+- [x] `scripts/render_dataset.py` — 预渲染比赛帧到 uint8 memmap + index.json (解耦渲染与训练)
+- [x] 渲染正确性验证 (图分析核对: 标线/22人/role环/球/速度箭头/草坪条纹)
+- [x] `scripts/download_cosmos3.py` VAE 下载默认开启
+- [x] 接口落实: 读 cookbook 确认 fd 走 cosmos-framework CLI (非 diffusers); action 走 DROID [16,10] embodiment
+- [x] `src/data/cosmos_fd_exporter.py` — MatchData→JSONL spec + 动作轨迹文件 (控球球员位姿增量, DROID 格式) — 已建并验证
+- [x] 标记 `video_world_model.py` / `state_encoder.py` diffusers 路径废弃
+
 ---
 
 ## TODO (待完成)
 
 ### P0: GPU 环境验证 (需要 A100)
 
-- [ ] 在 A100 上运行 `scripts/download_cosmos3.py` 下载完整模型
+- [ ] 在 A100 上运行 `scripts/download_cosmos3.py` 下载完整模型 (默认含 VAE)
 - [ ] 验证 `Cosmos3OmniTransformer.from_pretrained()` 能正确加载
 - [ ] 验证 `action_proj_in/out` 的实际调用接口 (diffusers 实现)
 - [ ] 跑通 `train_cosmos3_soccer.py` 单步 forward
 - [ ] 验证 LoRA (peft) 正确注入到 `q_proj_moe_gen` 等层
 - [ ] 确认显存占用符合预期 (~46GB)
+
+### P0-GPU: 方案2 fd 路径 (视频世界模型, 需 GPU) — 阻塞中
+
+> fd 走 cosmos-framework CLI (非 diffusers)。action = 控球球员位姿增量, DROID [16,10] 格式。
+
+- [ ] GPU 机 `git clone cosmos-framework` + `uv sync --group=cu130-train` + 下 Cosmos3-Nano checkpoint
+- [ ] **Go/No-Go 闸门**: 渲染起始 PNG + 占位动作轨迹 → `cosmos_framework.scripts.inference --model_mode forward_dynamics` → 检查 `vision.mp4` 是否合理 (任何微调前)
+- [ ] 对照 cosmos-framework 源码确认动作编码: 6D 旋转 identity 约定、夹爪语义、DROID 动作归一化统计量 (Go/No-Go 用预训练模型时必须匹配, 否则 action token 越界)
+- [ ] VAE 往返验证 (cosmos-framework 内, encode→decode 重建无明显失真)
+- [ ] cosmos-framework 训练路径接入 (起始帧, 动作轨迹, 目标视频) 数据, 小数据微调闭环 (loss 下降)
+- [ ] `counterfactual/engine.py` + `analysis/`: fd rollout → 感知读回 possession/球位/比分算奖励; 424 维作 GT 监督
+- [ ] 反事实冒烟: 同起始帧改动作轨迹, rollout 帧序列可区分且读回方向合理
 
 ### P1: 训练 Pipeline 完善
 
@@ -80,6 +113,10 @@
 - [ ] 实现 kloppy 数据适配器 (统一 SoccerNet/StatsBomb 格式)
 - [ ] 数据验证脚本 (检查 state/action 范围、缺失值、分布)
 - [ ] 训练/验证/测试集划分
+- [ ] **修复 `_infer_action` 只产生 type {0,2,3}**：补充 SHOOT/CROSS/CLEARANCE 的推断规则（如球奔向球门→SHOOT，边路起球→CROSS，解围方向→CLEARANCE）
+- [ ] **修复 `_calculate_reward` type 编号错位**：Shoot 应判 `type == 1`（当前写 `== 4`，射门奖励永不触发）；建议用 `ActionType` enum 而非硬编码 int
+- [ ] **修正 `model_io.md` 维度描述**：Ball 实际 6 维（含 z/vz）、role 实际 13 维 one-hot（含 CAM）、球速归一化 `/20` 而非 `/10`。详见 [data_pipeline.md](data_pipeline.md#已知问题)
+- [ ] 统一 `ActionType` enum（11 值）与 `action_space.ACTION_TYPES`（6 值）的编码映射
 
 ### P3: 模型改进
 

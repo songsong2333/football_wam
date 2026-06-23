@@ -49,12 +49,15 @@ streamlit run src/visualization/interactive_sandbox.py
 ## Known Issues
 
 - `configs/world_model.yaml` 中 `state_dim: 44` 已过时，实际数据为 424
-- 合成数据的球员位置分布不够真实（随机漫步）
-- Cosmos3 adapter 的 `forward()` 中 `action_proj_in/out` 接口需在 GPU 上验证
+- 合成数据的球员位置分布不够真实（随机漫步）；速度与位置脱节（速度独立随机采样，非差分）
+- **`src/cosmos3_adapter/state_encoder.py` 的 `from diffusers import Cosmos3OmniTransformer` 是坏的**：Cosmos3 不在 diffusers（0.38 仅 Cosmos 1/2），从未跑通。方案 2 已转向 cosmos-framework fd CLI，见 [docs/gpu_runbook.md](docs/gpu_runbook.md)。`video_world_model.py` 已废弃
+- Cosmos3 fd 走 cosmos-framework，action 用 DROID `[16,10]` 控球球员位姿增量 embodiment；归一化/旋转约定待 GPU 对照源码确认
 
 ## Documentation
 
 - [架构设计](docs/architecture.md) — 系统架构与数据流
+- [数据处理 Pipeline](docs/data_pipeline.md) — 合成数据→推断 action→424/5 维向量→.npy 的完整链路
 - [模型输入输出](docs/model_io.md) — State/Action 维度与编码方式
 - [Cosmos3 适配方案](docs/cosmos3_adaptation.md) — 基座模型分析与适配器设计
+- [GPU 操作清单](docs/gpu_runbook.md) — 方案2 fd 路径 Go/No-Go + 训练(cosmos-framework)
 - [开发进度与 TODO](docs/todo.md) — 当前进度与下一步计划

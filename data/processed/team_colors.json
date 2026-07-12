@@ -1,0 +1,677 @@
+[
+  {
+    "id": "000",
+    "league": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "match": "2014-11-04 - 22-45 Real Madrid 1 - 0 Liverpool",
+    "real_madrid_kit": "白色",
+    "opponent": "利物浦",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "001",
+    "league": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "match": "2014-12-09 - 22-45 Real Madrid 4 - 0 Ludogorets",
+    "real_madrid_kit": "白色",
+    "opponent": "卢多戈雷茨",
+    "opponent_kit": "绿色"
+  },
+  {
+    "id": "002",
+    "league": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "match": "2015-02-18 - 22-45 Schalke 0 - 2 Real Madrid",
+    "real_madrid_kit": "深蓝色",
+    "opponent": "沙尔克04",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "003",
+    "league": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "match": "2015-03-10 - 22-45 Real Madrid 3 - 4 Schalke",
+    "real_madrid_kit": "白色",
+    "opponent": "沙尔克04",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "004",
+    "league": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "match": "2015-04-14 - 21-45 Atl. Madrid 0 - 0 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "红白条纹"
+  },
+  {
+    "id": "005",
+    "league": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "match": "2015-04-22 - 21-45 Real Madrid 1 - 0 Atl. Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "红色和白色"
+  },
+  {
+    "id": "006",
+    "league": "europe_uefa-champions-league",
+    "season": "2014-2015",
+    "match": "2015-05-05 - 21-45 Juventus 2 - 1 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "尤文图斯",
+    "opponent_kit": "黄色"
+  },
+  {
+    "id": "007",
+    "league": "europe_uefa-champions-league",
+    "season": "2015-2016",
+    "match": "2015-09-15 - 21-45 Real Madrid 4 - 0 Shakhtar Donetsk",
+    "real_madrid_kit": "白色",
+    "opponent": "SHK",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "008",
+    "league": "europe_uefa-champions-league",
+    "season": "2015-2016",
+    "match": "2015-11-03 - 22-45 Real Madrid 1 - 0 Paris SG",
+    "real_madrid_kit": "白色",
+    "opponent": "PSG",
+    "opponent_kit": "黑色"
+  },
+  {
+    "id": "009",
+    "league": "europe_uefa-champions-league",
+    "season": "2015-2016",
+    "match": "2015-11-25 - 22-45 Shakhtar Donetsk 3 - 4 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "Donezk",
+    "opponent_kit": "红黑条纹"
+  },
+  {
+    "id": "010",
+    "league": "europe_uefa-champions-league",
+    "season": "2016-2017",
+    "match": "2017-02-15 - 22-45 Real Madrid 3 - 1 Napoli",
+    "real_madrid_kit": "白色",
+    "opponent": "那不勒斯",
+    "opponent_kit": "黑色"
+  },
+  {
+    "id": "011",
+    "league": "europe_uefa-champions-league",
+    "season": "2016-2017",
+    "match": "2017-03-07 - 22-45 Napoli 1 - 3 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "那不勒斯",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "012",
+    "league": "europe_uefa-champions-league",
+    "season": "2016-2017",
+    "match": "2017-04-12 - 21-45 Bayern Munich 1 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "拜仁慕尼黑",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "013",
+    "league": "europe_uefa-champions-league",
+    "season": "2016-2017",
+    "match": "2017-04-18 - 21-45 Real Madrid 4 - 2 Bayern Munich",
+    "real_madrid_kit": "白色",
+    "opponent": "拜仁慕尼黑",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "014",
+    "league": "europe_uefa-champions-league",
+    "season": "2016-2017",
+    "match": "2017-05-02 - 21-45 Real Madrid 3 - 0 Atl. Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "黄色"
+  },
+  {
+    "id": "015",
+    "league": "spain_laliga",
+    "season": "2014-2015",
+    "match": "2015-02-14 - 20-00 Real Madrid 2 - 0 Dep. La Coruna",
+    "real_madrid_kit": "白色",
+    "opponent": "デポルティボ（DEP）",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "016",
+    "league": "spain_laliga",
+    "season": "2014-2015",
+    "match": "2015-02-22 - 23-00 Elche 0 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "埃尔切",
+    "opponent_kit": "深色"
+  },
+  {
+    "id": "017",
+    "league": "spain_laliga",
+    "season": "2014-2015",
+    "match": "2015-04-11 - 17-00 Real Madrid 3 - 0 Eibar",
+    "real_madrid_kit": "白色",
+    "opponent": "埃瓦尔",
+    "opponent_kit": "深色"
+  },
+  {
+    "id": "018",
+    "league": "spain_laliga",
+    "season": "2014-2015",
+    "match": "2015-04-18 - 21-00 Real Madrid 3 - 1 Malaga",
+    "real_madrid_kit": "白色",
+    "opponent": "马洛卡",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "019",
+    "league": "spain_laliga",
+    "season": "2014-2015",
+    "match": "2015-05-02 - 21-00 Sevilla 2 - 3 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "塞维利亚",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "020",
+    "league": "spain_laliga",
+    "season": "2014-2015",
+    "match": "2015-05-09 - 21-00 Real Madrid 2 - 2 Valencia",
+    "real_madrid_kit": "白色",
+    "opponent": "瓦伦西亚",
+    "opponent_kit": "橙色和蓝色"
+  },
+  {
+    "id": "021",
+    "league": "spain_laliga",
+    "season": "2014-2015",
+    "match": "2015-05-17 - 20-00 Espanyol 1 - 4 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "西班牙人",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "022",
+    "league": "spain_laliga",
+    "season": "2014-2015",
+    "match": "2015-05-23 - 21-30 Real Madrid 7 - 3 Getafe",
+    "real_madrid_kit": "白色",
+    "opponent": "赫塔菲",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "023",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-09-12 - 17-00 Espanyol 0 - 6 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "埃斯帕뇰",
+    "opponent_kit": "蓝白竖条纹"
+  },
+  {
+    "id": "024",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-09-23 - 22-00 Ath Bilbao 1 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "红白相间"
+  },
+  {
+    "id": "025",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-09-26 - 19-15 Real Madrid 0 - 0 Malaga",
+    "real_madrid_kit": "白色",
+    "opponent": "马洛卡",
+    "opponent_kit": "紫色"
+  },
+  {
+    "id": "026",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-10-04 - 21-30 Atl. Madrid 1 - 1 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "红白条纹"
+  },
+  {
+    "id": "027",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-10-24 - 17-00 Celta Vigo 1 - 3 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "塞尔塔",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "028",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-11-21 - 20-15 Real Madrid 0 - 4 Barcelona",
+    "real_madrid_kit": "白色",
+    "opponent": "巴塞罗那",
+    "opponent_kit": "深红与蓝色相间"
+  },
+  {
+    "id": "029",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-11-29 - 18-00 Eibar 0 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "Eibar",
+    "opponent_kit": "深蓝色和酒红色"
+  },
+  {
+    "id": "030",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-12-13 - 22-30 Villarreal 1 - 0 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "比利亚雷亚尔",
+    "opponent_kit": "黄色"
+  },
+  {
+    "id": "031",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2015-12-20 - 18-00 Real Madrid 1 - 0 Rayo Vallecano",
+    "real_madrid_kit": "白色",
+    "opponent": "Rayo Vallecano",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "032",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-01-03 - 22-30 Valencia 2 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "瓦伦西亚",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "033",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-01-09 - 22-30 Real Madrid 5 - 0 Dep. La Coruna",
+    "real_madrid_kit": "白色",
+    "opponent": "阿拉维斯",
+    "opponent_kit": "蓝白条纹"
+  },
+  {
+    "id": "034",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-01-24 - 22-30 Betis 1 - 1 Real Madrid",
+    "real_madrid_kit": "灰色",
+    "opponent": "贝蒂斯",
+    "opponent_kit": "绿色和白色"
+  },
+  {
+    "id": "035",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-01-31 - 22-30 Real Madrid 6 - 0 Espanyol",
+    "real_madrid_kit": "白色",
+    "opponent": "埃瓦尔",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "036",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-02-07 - 22-30 Granada CF 1 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "格拉纳达",
+    "opponent_kit": "红白相间"
+  },
+  {
+    "id": "037",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-02-13 - 18-00 Real Madrid 4 - 2 Ath Bilbao",
+    "real_madrid_kit": "白色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "038",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-02-21 - 18-00 Malaga 1 - 1 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "马拉加",
+    "opponent_kit": "浅蓝色"
+  },
+  {
+    "id": "039",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-03-05 - 18-00 Real Madrid 7 - 1 Celta Vigo",
+    "real_madrid_kit": "白色",
+    "opponent": "塞尔塔",
+    "opponent_kit": "深色"
+  },
+  {
+    "id": "040",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-03-13 - 22-30 Las Palmas 1 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "拉帕尔马",
+    "opponent_kit": "黄色"
+  },
+  {
+    "id": "041",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-03-20 - 22-30 Real Madrid 4 - 0 Sevilla",
+    "real_madrid_kit": "白色",
+    "opponent": "塞维利亚",
+    "opponent_kit": "深色"
+  },
+  {
+    "id": "042",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-04-02 - 21-30 Barcelona 1 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "巴塞罗那",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "043",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-04-09 - 17-00 Real Madrid 4 - 0 Eibar",
+    "real_madrid_kit": "白色",
+    "opponent": "埃瓦尔",
+    "opponent_kit": "深红色"
+  },
+  {
+    "id": "044",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-04-16 - 17-00 Getafe 1 - 5 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "赫塔菲",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "045",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-04-20 - 23-00 Real Madrid 3 - 0 Villarreal",
+    "real_madrid_kit": "白色",
+    "opponent": "比利亚雷亚尔",
+    "opponent_kit": "黄色"
+  },
+  {
+    "id": "046",
+    "league": "spain_laliga",
+    "season": "2015-2016",
+    "match": "2016-04-30 - 17-00 Real Sociedad 0 - 1 Real Madrid",
+    "real_madrid_kit": "深蓝色",
+    "opponent": "皇家社会",
+    "opponent_kit": "白色和蓝色相间"
+  },
+  {
+    "id": "047",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-08-21 - 21-15 Real Sociedad 0 - 3 Real Madrid",
+    "real_madrid_kit": "黑色",
+    "opponent": "皇家社会",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "048",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-08-27 - 21-15 Real Madrid 2 - 1 Celta Vigo",
+    "real_madrid_kit": "白色",
+    "opponent": "塞尔塔",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "049",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-09-18 - 21-45 Espanyol 0 - 2 Real Madrid",
+    "real_madrid_kit": "紫色",
+    "opponent": "埃斯特雷拉·达姆（ESP）",
+    "opponent_kit": "蓝白相间"
+  },
+  {
+    "id": "050",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-10-02 - 17-15 Real Madrid 1 - 1 Eibar",
+    "real_madrid_kit": "白色",
+    "opponent": "EIB",
+    "opponent_kit": "深色"
+  },
+  {
+    "id": "051",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-10-15 - 21-45 Betis 1 - 6 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "贝蒂斯",
+    "opponent_kit": "紫色"
+  },
+  {
+    "id": "052",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-10-29 - 17-15 Alaves 1 - 4 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "阿拉维斯",
+    "opponent_kit": "蓝白条纹"
+  },
+  {
+    "id": "053",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-11-06 - 14-00 Real Madrid 3 - 0 Leganes",
+    "real_madrid_kit": "白色",
+    "opponent": "莱加内斯",
+    "opponent_kit": "深色"
+  },
+  {
+    "id": "054",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-11-19 - 22-45 Atl. Madrid 0 - 3 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "红白条纹"
+  },
+  {
+    "id": "055",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-12-03 - 18-15 Barcelona 1 - 1 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "巴塞罗那",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "056",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2016-12-10 - 22-45 Real Madrid 3 - 2 Dep. La Coruna",
+    "real_madrid_kit": "白色",
+    "opponent": "Deportivo Alavés",
+    "opponent_kit": "绿色"
+  },
+  {
+    "id": "057",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-01-07 - 15-00 Real Madrid 5 - 0 Granada CF",
+    "real_madrid_kit": "白色",
+    "opponent": "格拉纳达",
+    "opponent_kit": "深色"
+  },
+  {
+    "id": "058",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-01-15 - 22-45 Sevilla 2 - 1 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "塞维利亚",
+    "opponent_kit": "紫色"
+  },
+  {
+    "id": "059",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-01-21 - 18-15 Real Madrid 2 - 1 Malaga",
+    "real_madrid_kit": "白色",
+    "opponent": "马加特",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "060",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-01-29 - 22-45 Real Madrid 3 - 0 Real Sociedad",
+    "real_madrid_kit": "白色",
+    "opponent": "皇家社会",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "061",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-02-18 - 18-15 Real Madrid 2 - 0 Espanyol",
+    "real_madrid_kit": "白色",
+    "opponent": "ESP",
+    "opponent_kit": "黑色"
+  },
+  {
+    "id": "062",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-02-26 - 22-45 Villarreal 2 - 3 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "比利亚雷亚尔",
+    "opponent_kit": "黄色"
+  },
+  {
+    "id": "063",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-03-01 - 23-30 Real Madrid 3 - 3 Las Palmas",
+    "real_madrid_kit": "白色",
+    "opponent": "拉帕尔马",
+    "opponent_kit": "黄色"
+  },
+  {
+    "id": "064",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-03-04 - 18-15 Eibar 1 - 4 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "埃瓦尔",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "065",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-03-18 - 18-15 Ath Bilbao 1 - 2 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "066",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-04-05 - 22-30 Leganes 2 - 4 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "莱加内斯",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "067",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-04-15 - 17-15 Gijon 2 - 3 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "塞维利亚",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "068",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-04-23 - 21-45 Real Madrid 2 - 3 Barcelona",
+    "real_madrid_kit": "白色",
+    "opponent": "巴塞罗那",
+    "opponent_kit": "紫色"
+  },
+  {
+    "id": "069",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-04-26 - 22-30 Dep. La Coruna 2 - 6 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "RC Deportivo",
+    "opponent_kit": "蓝色"
+  },
+  {
+    "id": "070",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-04-29 - 17-15 Real Madrid 2 - 1 Valencia",
+    "real_madrid_kit": "白色",
+    "opponent": "瓦伦西亚",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "071",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-05-06 - 21-45 Granada CF 0 - 4 Real Madrid",
+    "real_madrid_kit": "深蓝色",
+    "opponent": "格拉纳达",
+    "opponent_kit": "红白条纹"
+  },
+  {
+    "id": "072",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-05-14 - 21-00 Real Madrid 4 - 1 Sevilla",
+    "real_madrid_kit": "白色",
+    "opponent": "塞维利亚",
+    "opponent_kit": "红色"
+  },
+  {
+    "id": "073",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-05-17 - 22-00 Celta Vigo 1 - 4 Real Madrid",
+    "real_madrid_kit": "白色",
+    "opponent": "塞尔塔",
+    "opponent_kit": "深蓝色"
+  },
+  {
+    "id": "074",
+    "league": "spain_laliga",
+    "season": "2016-2017",
+    "match": "2017-05-21 - 21-00 Malaga 0 - 2 Real Madrid",
+    "real_madrid_kit": "黑色",
+    "opponent": "马德里竞技",
+    "opponent_kit": "浅蓝色和白色条纹"
+  }
+]
